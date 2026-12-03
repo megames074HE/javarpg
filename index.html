@@ -43,7 +43,20 @@
             font-weight: bold; 
             cursor: pointer; 
         }
+
+        button:disabled {
+            padding: 12px; 
+            border: none; 
+            border-radius: 6px; 
+            background: #828282; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+        }
+
         button:hover { background: #ff6b81; }
+
+        button:disabled:hover { background: #3e3e3e; }
 
         /* CSS-klass som ska aktiveras via JS i Uppgift 3 */
         .legendary { 
@@ -69,8 +82,8 @@
 
         <div class="btn-grid">
             <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
-            <button onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
-            <button onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
+            <button onclick="buySword(); this.textContent = '2. Magiskt Svärd (Köpt)'">2. Köp Magiskt Svärd (-50 Guld)</button>
+            <button onclick="makeLegendary(); this.disabled = true">3. Bli Legend (Guldram)</button>
         </div>
     </div>
 
@@ -89,9 +102,11 @@
         function levelUp() {
             // Skriv din kod här:
             level = level + 1;
+            guld = guld + 25;
 
+            document.getElementById('charGold').textContent = guld;
             document.getElementById('charLevel').textContent = level;
-            document.getElementById('statusMsg').textContent = "grattis du gick upp i level!";
+            document.getElementById('statusMsg').textContent = "grattis du gick upp i level! Och tjänade 25 Guld!";
 
         }
 
@@ -127,11 +142,17 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
+
+            level = level * 2;
+            guld = guld + 200;
+
+            
+            document.getElementById("charGold").textContent = guld;
+            document.getElementById('charLevel').textContent = level;
+            document.getElementById('charTitle').style.color = "#f1c40f";
             document.getElementById('charTitle').textContent = "Legendarisk Mästare";
-
             document.getElementById('characterCard').classList.add("legendary");
-
-            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status!";
+            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status! Dina levlar x 2 och du får 200 guld";
         }
     </script>
 </body>
