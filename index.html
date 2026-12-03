@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Rolig Player Game</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            padding: 40px; 
+            background: #1a1a2e; 
+            color: #fff; 
+        }
+        .card { 
+            background: #16213e; 
+            border: 3px solid #0f3460; 
+            padding: 25px; 
+            border-radius: 12px; 
+            width: 320px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5); 
+            transition: 0.3s;
+        }
+        .stat-box { 
+            background: #0f3460; 
+            padding: 12px; 
+            margin: 15px 0; 
+            border-radius: 8px; 
+        }
+        .stat-box p { margin: 8px 0; }
+        .btn-grid { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            margin-top: 20px; 
+        }
+        button { 
+            padding: 12px; 
+            border: none; 
+            border-radius: 6px; 
+            background: #e94560; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+        }
+        button:hover { background: #ff6b81; }
+
+        /* CSS-klass som ska aktiveras via JS i Uppgift 3 */
+        .legendary { 
+            border-color: #f1c40f; 
+            box-shadow: 0 0 20px #f1c40f; 
+            background: #1b1b3a;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="characterCard" class="card">
+        <h2 id="gameTitle">Rollspel</h2>
+        <p>Titel: <span id="charTitle">Nybörjare</span></p>
+
+        <div class="stat-box">
+            <p>Level: <strong id="charLevel">1</strong></p>
+            <p>Guld: <strong id="charGold">100</strong> mynt</p>
+            <p>Utrustning: <strong id="charGear">Träsvärd</strong></p>
+        </div>
+
+        <p id="statusMsg">Klicka på knapparna för att spela!</p>
+
+        <div class="btn-grid">
+            <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
+            <button onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
+            <button onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
+        </div>
+    </div>
+
+    <script>
+        // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
+        let level = 1;
+        let guld = 100;
+
+        // -------------------------------------------------------------
+        // UPPGIFT 1: Funktionen levelUp()
+        // När man klickar på knapp 1 ska:
+        // 1. Öka variabeln 'level' med 1 (Tips: level = level + 1;)
+        // 2. Ändra textContent på 'charLevel' så att den nya leveln syns.
+        // 3. Ändra textContent på 'statusMsg' till "Grattis! Du gick upp i level!"
+        // -------------------------------------------------------------
+        function levelUp() {
+            // Skriv din kod här:
+            level = level + 1;
+
+            document.getElementById('charLevel').textContent = level;
+            document.getElementById('statusMsg').textContent = "grattis du gick upp i level!";
+
+        }
+
+        // -------------------------------------------------------------
+        // UPPGIFT 2: Funktionen buySword()
+        // När man klickar på knapp 2 ska:
+        // 1. Minska variabeln 'guld' med 50 (Tips: guld = guld - 50;)
+        // 2. Ändra textContent på 'charGold' så att det nya guldvärdet syns.
+        // 3. Ändra textContent på 'charGear' till "Magiskt Svärd".
+        // 4. Ändra textContent på 'statusMsg' till "Du köpte ett Magiskt Svärd!".
+        // -------------------------------------------------------------
+        function buySword() {
+            // Skriv din kod här:
+            guld = guld - 50;
+
+            document.getElementById('charGold').textContent = guld;
+            document.getElementById('charGear').textContent = "Magiskt Svärd";
+            document.getElementById('statusMsg').textContent = "du köpte ett magiskt svärd!";
+
+
+        }
+
+        // -------------------------------------------------------------
+        // UPPGIFT 3: Gör karaktären legendarisk
+        // När man klickar på knapp 3 ska:
+        // 1. Lägg till en knapp i DIV:en med class "btn-grid", med ett onclick-attribut som söker upp funktionen makeLegendary(), i JS-koden.
+        // 2. Lägg till en function nedan med samma namn.
+        // När man klickar på knappen ska följande hända:
+        // 3. Ändra textContent på 'charTitle' till "Legendarisk Mästare".
+        // 4. Använd classList.add('lägg till rätt class här') på elementet 'characterCard'
+        //    så att kortet stylas enligt enligt style sheet. Du hittar rätt class i <style> i <head>
+        // 5. Ändra textContent på 'statusMsg' till "Du har nått legendarisk status!".
+        // -------------------------------------------------------------
+        function makeLegendary() {
+            // Skriv din kod här:
+            document.getElementById('charTitle').textContent = "Legendarisk Mästare";
+
+            document.getElementById('characterCard').classList.add("legendary");
+
+            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status!";
+        }
+    </script>
+</body>
+</html>
